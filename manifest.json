@@ -1,0 +1,10 @@
+{
+  "name": "Emily's Coloring Book",
+  "short_name": "Emily Colors",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffe3f1",
+  "theme_color": "#ffe3f1",
+  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png" }]
+}

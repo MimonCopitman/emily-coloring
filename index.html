@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Emily Colors">
+  <meta name="theme-color" content="#ffe3f1">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon.png">
+  <title>Emily's Coloring Book</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="gallery">
+    <h1>🎨 Emily's Coloring Book</h1>
+    <p class="sub">Pick a picture to color!</p>
+    <div id="cards"></div>
+    <input id="fileInput" type="file" accept="image/*" hidden>
+    <p class="tip">Tip: tap 📷 to take a photo of a drawing on paper, or pick any coloring page from Photos.</p>
+  </section>
+
+  <section id="studio" hidden>
+    <div id="tools" class="panel">
+      <button id="home" class="btn" aria-label="Home">🏠</button>
+      <button id="undo" class="btn" aria-label="Undo">↩️</button>
+      <button id="clear" class="btn" aria-label="Start over">🗑️</button>
+      <button id="save" class="btn" aria-label="Save picture">📸</button>
+      <div class="sep"></div>
+      <button class="btn tool on" data-tool="brush" aria-label="Crayon">🖍️</button>
+      <button class="btn tool" data-tool="glitter" aria-label="Glitter crayon">✨</button>
+      <button class="btn tool" data-tool="wand" aria-label="Magic wand stars">🪄</button>
+      <button class="btn tool" data-tool="sticker" aria-label="Stickers">💖</button>
+      <button class="btn tool" data-tool="fill" aria-label="Paint bucket">🪣</button>
+      <button class="btn tool badge" data-tool="glitterfill" aria-label="Glitter bucket">🪣<b>✨</b></button>
+      <button class="btn tool" data-tool="eraser" aria-label="Eraser">🧽</button>
+      <span></span>
+      <div class="sep"></div>
+      <button class="btn size" data-size="0" aria-label="Small"><i style="--d:8px"></i></button>
+      <button class="btn size on" data-size="1" aria-label="Medium"><i style="--d:16px"></i></button>
+      <button class="btn size" data-size="2" aria-label="Big"><i style="--d:28px"></i></button>
+    </div>
+
+    <div id="stage">
+      <div id="paper">
+        <canvas id="paint" width="1200" height="1500"></canvas>
+        <img id="lines" alt="" draggable="false">
+        <canvas id="twinkle" width="600" height="750"></canvas>
+      </div>
+    </div>
+
+    <div id="colors" class="panel"></div>
+    <div id="stickers" class="panel" hidden></div>
+  </section>
+
+  <div id="saved" hidden>
+    <div class="box">
+      <img id="savedImg" alt="Emily's picture">
+      <p>Press and hold the picture, then tap <b>Save to Photos</b> 📸</p>
+      <button id="closeSaved" class="pill">Done ✓</button>
+    </div>
+  </div>
+
+  <div id="toast" hidden></div>
+
+  <script src="pictures.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
